@@ -1,0 +1,4 @@
+# The image build needs only the package manifests. The source tree is mounted
+# into the container at runtime by the devcontainer.
+*
+!**/package.xml

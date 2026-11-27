@@ -1,0 +1,12 @@
+# IDE
+.idea/
+.vscode/
+.cache/
+*.swp
+
+# Colcon/CMake outputs
+.colcon/
+build/
+install/
+log/
+compile_commands.json

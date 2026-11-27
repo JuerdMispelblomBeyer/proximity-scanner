@@ -1,0 +1,17 @@
+# Colcon defaults for the devcontainer workspace, selected through
+# COLCON_DEFAULTS_FILE in devcontainer.json.
+#
+# ccache keeps its cache in the persistent home volume, so rebuilding after
+# clearing the build and install volumes stays fast.
+build:
+  symlink-install: true
+  event-handlers:
+    - console_direct+
+  cmake-args:
+    - -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+    - -G
+    - Ninja
+    - -DCMAKE_C_COMPILER=clang
+    - -DCMAKE_CXX_COMPILER=clang++
+    - -DCMAKE_C_COMPILER_LAUNCHER=ccache
+    - -DCMAKE_CXX_COMPILER_LAUNCHER=ccache

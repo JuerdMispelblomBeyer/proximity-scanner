@@ -1,0 +1,67 @@
+{
+  "name": "proximity-scanner ROS 2 Humble",
+  "build": {
+    "context": "..",
+    "dockerfile": "Dockerfile",
+    "target": "dev"
+  },
+  "remoteUser": "dev",
+  "updateRemoteUserUID": true,
+  "workspaceFolder": "/workspaces/ros_ws",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/ros_ws/src,type=bind,consistency=cached",
+  "mounts": [
+    {
+      "source": "proximity_scanner_devcontainer_home",
+      "target": "/home/dev",
+      "type": "volume"
+    },
+    {
+      "source": "proximity_scanner_ros_ws_build",
+      "target": "/workspaces/ros_ws/build",
+      "type": "volume"
+    },
+    {
+      "source": "proximity_scanner_ros_ws_install",
+      "target": "/workspaces/ros_ws/install",
+      "type": "volume"
+    },
+    {
+      "source": "proximity_scanner_ros_ws_log",
+      "target": "/workspaces/ros_ws/log",
+      "type": "volume"
+    },
+    {
+      "source": "proximity_scanner_jetbrains_backend",
+      "target": "/.jbdevcontainer",
+      "type": "volume"
+    }
+  ],
+  "postCreateCommand": "/bin/bash /workspaces/ros_ws/src/.devcontainer/scripts/setup_workspace.sh",
+  "postStartCommand": "/bin/bash /workspaces/ros_ws/src/.devcontainer/scripts/setup_workspace.sh",
+  "runArgs": [
+    "--init",
+    "--network=host",
+    "--ipc=host"
+  ],
+  "capAdd": [
+    "SYS_PTRACE"
+  ],
+  "securityOpt": [
+    "seccomp=unconfined"
+  ],
+  "containerEnv": {
+    "COLCON_DEFAULTS_FILE": "/workspaces/ros_ws/src/.devcontainer/colcon/defaults.yaml"
+  },
+  "customizations": {
+    "jetbrains": {
+      "backend": "CLion"
+    },
+    "vscode": {
+      "extensions": [
+        "llvm-vs-code-extensions.vscode-clangd",
+        "ms-iot.vscode-ros",
+        "ms-vscode.cmake-tools"
+      ]
+    }
+  }
+}
