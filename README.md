@@ -18,6 +18,16 @@ clearances are only meaningful for a cloud already expressed in `base_link`.
   increases counter-clockwise when viewed from above; the message definition
   shows the layout. A sector without a measurement reports `STATUS_UNKNOWN`,
   which does not mean free space.
+- `proximity_scanner_rviz`: an RViz display for `DirectionalClearance`. It
+  fills each sector on the ground (z = 0 in the message frame) from the
+  footprint out to its clearance, coloured from red (touching) through yellow
+  to green (at or beyond the display's range), and marks each sector's nearest
+  obstacle with a sphere of the same colour. Unknown sectors are grey over the
+  whole range. Add it in RViz with *Add → By topic → /proximity*, or *By display
+  type → proximity_scanner_rviz → DirectionalClearance*. Its footprint
+  properties must match the scanner's footprint. Until the scanner transforms
+  the cloud into `base_link`, the message frame is the lidar's, so the
+  footprint is drawn around the lidar.
 
 ## Development container
 

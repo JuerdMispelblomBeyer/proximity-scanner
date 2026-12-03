@@ -1,0 +1,12 @@
+<library path="proximity_scanner_rviz">
+  <class
+    name="proximity_scanner_rviz/DirectionalClearance"
+    type="proximity_scanner_rviz::DirectionalClearanceDisplay"
+    base_class_type="rviz_common::Display">
+    <description>
+      Draws the clearance of each sector on the ground around the robot's footprint, coloured from red (close) to green
+      (clear), and highlights the nearest obstacle of each sector. Sectors without a measurement are grey.
+    </description>
+    <message_type>proximity_scanner_interfaces/msg/DirectionalClearance</message_type>
+  </class>
+</library>
